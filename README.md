@@ -1,16 +1,22 @@
-# React + Vite
+# Color Swatch Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React application that generates color swatches by fetching unique color names from [The Color API](https://www.thecolorapi.com/docs) for a given saturation and lightness across all hue values.
 
-Currently, two official plugins are available:
+## Running Locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-## React Compiler
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3. Open your browser and navigate to the URL shown in the terminal (typically `http://localhost:5173`)
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Design Choices
+
+The application was designed with simplicity and efficiency in mind. Since The Color API doesn't support querying by fixed saturation and lightness values, I implemented an iterative approach that samples colors across the full hue spectrum (0° to 360°) while keeping saturation and lightness constant. To optimize performance and ensure unique results, I used a JavaScript `Map` keyed by color name to track the first occurrence of each unique color, which automatically handles deduplication and preserves the API's response order.
